@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <title>급상승 키워드 TOP 20</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    }
+
+    .card {
+      width: 720px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    /* 헤더 */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .title-wrap { display: flex; align-items: center; gap: 10px; }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #FF4F7B;
+      animation: blink 1.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .title {
+      font-size: 20px; font-weight: 700;
+      color: rgba(0,0,0,0.85);
+      letter-spacing: -0.5px;
+    }
+    .period-badge {
+      display: inline-flex; align-items: center;
+      background: rgba(255,79,123,0.08);
+      border: 1px solid rgba(255,79,123,0.22);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 13px; font-weight: 600;
+      color: #FF4F7B;
+    }
+
+    .sub-label {
+      font-size: 13px; font-weight: 500;
+      color: rgba(0,0,0,0.38);
+      letter-spacing: -0.2px;
+    }
+
+    .divider {
+      width: 100%; height: 1px;
+      background: rgba(0,0,0,0.08);
+    }
+
+    /* 차트 영역 */
+    .chart { display: flex; flex-direction: column; gap: 5px; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 58px;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .rank-kw {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .rank-num {
+      font-size: 12px; font-weight: 700;
+      color: rgba(0,0,0,0.28);
+      width: 18px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .rank-num.top3 { color: #FF4F7B; }
+    .kw-text {
+      font-size: 14px; font-weight: 600;
+      color: rgba(0,0,0,0.82);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 22px;
+      background: rgba(0,0,0,0.04);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #FF4F7B 0%, #ff7da0 100%);
+      transition: width 0.6s cubic-bezier(.4,0,.2,1);
+    }
+    .bar-row:nth-child(1) .bar-fill,
+    .bar-row:nth-child(2) .bar-fill,
+    .bar-row:nth-child(3) .bar-fill {
+      background: linear-gradient(90deg, #e8003d 0%, #FF4F7B 100%);
+    }
+
+    .pct {
+      font-size: 13px; font-weight: 700;
+      color: #FF4F7B;
+      text-align: right;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+    .bar-row:nth-child(n+4) .pct { color: rgba(0,0,0,0.55); }
+
+    /* 하단 */
+    .bottom-hint {
+      font-size: 12px; font-weight: 500;
+      color: rgba(0,0,0,0.32);
+      text-align: right;
+      letter-spacing: -0.1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="header">
+      <div class="title-wrap">
+        <span class="dot"></span>
+        <span class="title">🚀 급상승 키워드 TOP 20</span>
+      </div>
+      <span class="period-badge">2026년 6월 1주차</span>
+    </div>
+    <span class="sub-label">전주 대비 검색량 상승률 기준</span>
+
+    <div class="divider"></div>
+
+    <div class="chart">
+      <!-- max = 202.6, scale to 100% = value/202.6*100 -->
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num top3">1</span><span class="kw-text">염주</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        <span class="pct">202.6%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num top3">2</span><span class="kw-text">문어괄사</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:90.4%"></div></div>
+        <span class="pct">183.1%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num top3">3</span><span class="kw-text">괄사</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:88.7%"></div></div>
+        <span class="pct">179.7%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">4</span><span class="kw-text">여성여름청바지</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:84.6%"></div></div>
+        <span class="pct">171.4%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">5</span><span class="kw-text">빵지순례</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:81.0%"></div></div>
+        <span class="pct">164.1%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">6</span><span class="kw-text">바디스크럽</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:79.7%"></div></div>
+        <span class="pct">161.5%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">7</span><span class="kw-text">가루</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:78.9%"></div></div>
+        <span class="pct">159.8%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">8</span><span class="kw-text">클리커</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:76.6%"></div></div>
+        <span class="pct">155.2%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">9</span><span class="kw-text">빵</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:74.5%"></div></div>
+        <span class="pct">150.9%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">10</span><span class="kw-text">크런치</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:72.3%"></div></div>
+        <span class="pct">146.4%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">11</span><span class="kw-text">저지</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:71.4%"></div></div>
+        <span class="pct">144.7%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">12</span><span class="kw-text">염주팔찌</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:69.6%"></div></div>
+        <span class="pct">141.0%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">13</span><span class="kw-text">화장품 정리함</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:69.2%"></div></div>
+        <span class="pct">140.2%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">14</span><span class="kw-text">여름 롱슬리브</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:68.9%"></div></div>
+        <span class="pct">139.6%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">15</span><span class="kw-text">비누 크런치</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:68.7%"></div></div>
+        <span class="pct">139.2%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">16</span><span class="kw-text">가나디 티셔츠</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:68.7%"></div></div>
+        <span class="pct">139.1%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">17</span><span class="kw-text">단백질 쉐이크</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:68.5%"></div></div>
+        <span class="pct">138.7%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">18</span><span class="kw-text">딸기</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:66.8%"></div></div>
+        <span class="pct">135.2%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">19</span><span class="kw-text">가루 네일팁</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:66.7%"></div></div>
+        <span class="pct">135.0%</span>
+      </div>
+      <div class="bar-row">
+        <div class="rank-kw"><span class="rank-num">20</span><span class="kw-text">여름 후드집업</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:66.4%"></div></div>
+        <span class="pct">134.5%</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <span class="bottom-hint">키워드 트렌드를 반영하여 광고 효율을 높여보세요</span>
+
+  </div>
+</body>
+</html>
